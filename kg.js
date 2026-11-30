@@ -830,6 +830,7 @@
     return common.concat([['Cart', 'cart-dashboard.html', 'cart']]);
   }
   function mountNav() {
+    return;
     injectCss();
     var u = currentUser();
     document.body.classList.toggle('kg-role-admin', isAdmin(u));

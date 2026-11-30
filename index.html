@@ -1,225 +1,151 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kate's Original Gadgets | Premium Light Pink Tech Store</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        pinktheme: {
-                            50: '#FFF5F9',   // Ultra soft light pink background
-                            100: '#FFE4F2',  // Light pink primary tint
-                            200: '#FCCCE5',  // Soft blush accent & borders
-                            300: '#FA9ECC',  // Soft pink pill / badges
-                            400: '#F77FBE',  // Persian Pink (Primary Brand Color)
-                            500: '#E56CAB',  // Medium Persian Pink accent
-                            600: '#C74D8E',  // Deep Persian Pink
-                            700: '#9E336D',  // Rich plum pink (headings/buttons)
-                            800: '#70204C',  // Dark rose text
-                            900: '#450F2E'   // Deepest text tone
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Air - Learn More - Kate's Gadget</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
             }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
         }
-    </script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        body {
-            color: #F77FBE;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFF5F8;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #F3C0D0;
-            border-radius: 4px;
-        }
-        .modal-backdrop {
-            background-color: rgba(89, 32, 55, 0.4);
-            backdrop-filter: blur(6px);
-        }
-        /* Hero banner transitions */
-@keyframes heroEnterRight {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
+      }
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
+  </script>
 
-@keyframes heroEnterLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-.hero-slide-enter-right {
-    animation: heroEnterRight 600ms ease-out both;
-}
-
-.hero-slide-enter-left {
-    animation: heroEnterLeft 600ms ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-slide-enter-right,
-    .hero-slide-enter-left {
-        animation: none;
+  <!-- Universal Persian Pink Custom Scrollbar -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
     }
-}
-    </style>
-<script src="kg.js"></script>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-pinktheme-200 selection:text-pinktheme-800">
+<body class="bg-white text-gray-900 font-sans antialiased">
 
-    
-    <header class="sticky top-0 z-30 bg-[#FFF5F8]/90 backdrop-blur-md border-b border-pinktheme-200 shadow-sm transition-all duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-3 sm:gap-4">
-                
-                
-                <!-- BRAND LOGO -->
-            <a href="#" class="flex items-center shrink-0">
-                <img src="kate.jpg" alt="Kate's Original Gadgets" class="h-12 sm:h-16 w-auto rounded-xl object-contain hover:opacity-90 transition" />
-            </a>
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 w-full bg-[#F777BE]/90 backdrop-blur-md border-b border-white/20 text-white shadow-md">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-center gap-8 text-sm tracking-tight">
 
-                <!-- POWER MAC STYLE "SELECT STORE" PILL BUTTON (HEADER) -->
-                <button onclick="openStoreModal()" class="flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold hover:bg-pinktheme-100 hover:border-pinktheme-300 transition shadow-sm shrink-0">
-                    <div class="w-6 h-6 rounded-full bg-pinktheme-100 text-pinktheme-700 flex items-center justify-center text-xs">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-                    <div class="text-left hidden lg:block">
-                        <span class="block text-[9px] font-extrabold uppercase tracking-wider text-pinktheme-600/80 leading-none">Fulfillment Store</span>
-                        <span id="selectedStoreHeaderLabel" class="text-xs font-black text-pinktheme-800 truncate max-w-[140px]">Greenhills Flagship</span>
-                    </div>
-                    <span id="selectedStoreHeaderLabelMobile" class="lg:hidden text-xs font-black text-pinktheme-800 truncate max-w-[90px] sm:max-w-[130px]">Greenhills</span>
-                    <i class="fa-solid fa-chevron-down text-[10px] text-pinktheme-500 ml-0.5"></i>
-                </button>
+      <!-- Logo & Title -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+  <img
+    src="kate.jpg"
+    alt="Kate's Original Gadgets Logo"
+    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover bg-black border border-white/40"
+  />
+  <span class="font-bold text-white text-sm sm:text-base tracking-tight">Kate's Gadget</span>
+</a>
 
-                <!-- SEARCH BAR (DESKTOP) -->
-                <div class="hidden md:flex flex-1 max-w-sm mx-2">
-                    <div class="relative w-full">
-                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search iPhone, Samsung, AirPods..." 
-                            class="w-full pl-10 pr-4 py-2.5 bg-white border border-pinktheme-200 rounded-full text-xs text-pinktheme-800 placeholder-pinktheme-600/50 focus:outline-none focus:bg-white focus:border-pinktheme-400 focus:ring-2 focus:ring-pinktheme-200 transition-all shadow-sm">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-pinktheme-500 text-xs"></i>
-                    </div>
-                </div>
-
-                <!-- NAVIGATION ACTIONS -->
-                <div class="flex items-center gap-1.5 sm:gap-3">
-
-                    <!-- Wishlist Button -->
-                    <button data-customer-only onclick="toggleWishlistModal()" class="relative p-2.5 text-pinktheme-700 hover:bg-pinktheme-200/60 rounded-full transition" title="Wishlist">
-                        <i class="fa-regular fa-heart text-lg"></i>
-                        <span id="wishlistBadge" class="hidden absolute top-1 right-1 w-4 h-4 bg-pinktheme-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
-                    </button>
-
-                    <!-- Shopping Cart Trigger -->
-                    <button data-customer-only onclick="toggleCartDrawer()" class="relative p-2.5 text-pinktheme-700 hover:bg-pinktheme-200/60 rounded-full transition flex items-center gap-2" title="Shopping Cart">
-                        <div class="relative">
-                            <i class="fa-solid fa-bag-shopping text-lg text-pinktheme-700"></i>
-                            <span id="cartBadge" class="absolute -top-1.5 -right-2 w-5 h-5 bg-pinktheme-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">0</span>
-                        </div>
-                        
-                    </button>
-
-                    <div class="h-6 w-px bg-pinktheme-200 mx-0.5 sm:mx-1"></div>
-
-                    <!-- USER SIGN IN / PROFILE ICON BUTTON -->
-                    <div id="authHeaderContainer">
-                        <!-- Dynamically populated -->
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- MOBILE SCROLLABLE CATEGORY NAVIGATION -->
-<div class="lg:hidden flex items-center gap-2 overflow-x-auto py-2 px-4 no-scrollbar border-b border-pinktheme-200/60 bg-pinktheme-50/50">
-    <button onclick="filterCategory('all')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-pinktheme-700 text-white text-xs font-bold shadow-sm shrink-0">Shop All</button>
-    <button onclick="filterCategory('smartphones')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold shrink-0">iPhone</button>
-    <button onclick="filterCategory('tablets')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold shrink-0">iPad</button>
-    <button onclick="filterCategory('smartwatches')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold shrink-0">Watch</button>
-    <button onclick="filterCategory('audio')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold shrink-0">AirPods</button>
-    <button onclick="filterCategory('accessories')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-pinktheme-200 text-pinktheme-800 text-xs font-bold shrink-0">Accessories</button>
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-white/90 font-medium text-sm">
+        <a href="shop_all.html" class="hover:text-white transition-colors">Shop All</a>
+        <div id="iphoneNavWrapper" class="relative py-2" onmouseenter="openIphoneMenu()" onmouseleave="closeIphoneMenuDelayed()">
+  <a href="shop_all.html" class="hover:text-white transition-colors inline-flex items-center gap-1">
+    iPhone
+  </a>
 </div>
+        <a href="preowned.html" class="hover:text-white transition-colors">iPhone Pre-Owned</a>
+        <a href="support.html" class="hover:text-white transition-colors">Support</a>
+        <a href="about.html" class="hover:text-white transition-colors">About Us</a>
+      </nav>
+
+      <!-- Action Icons (Search, Cart, Profile) -->
+      <div class="flex items-center space-x-4 text-white/90">
+        <button type="button" onclick="if(typeof openSearchModal === 'function'){openSearchModal()}else{document.getElementById('searchInput')?.focus()}" class="p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white" title="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </button>
+
+        <button type="button" data-cart-user-only onclick="if(typeof toggleCartModal === 'function'){toggleCartModal()}else{window.location.href='cart-dashboard.html'}" class="relative p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span id="cartBadge" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-pink-900 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white">0</span>
+        </button>
+
+        <a href="account.html" onclick="if(typeof openAuthModal === 'function' && !localStorage.getItem('currentUser')){openAuthModal(); return false;}" class="p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        </a>
+
+        <div id="navAccountContainer" class="hidden"></div>
+      </div>
+
+    </div>
+  </header>
+  <div
+  id="iphoneMegaMenu"
+  onmouseenter="cancelIphoneMenuClose()"
+  onmouseleave="closeIphoneMenuDelayed()"
+  class="fixed top-[52px] left-0 right-0 z-40 hidden bg-white/95 backdrop-blur-xl border-b border-pinktheme-200/60 shadow-lg transition-all duration-200 opacity-0 -translate-y-2"
+>
+  <div class="max-w-2xl mx-auto px-6 py-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+      <!-- Column 1 -->
+      <div class="flex flex-col space-y-1.5">
+        <a href="iphone_series.html?series=duo" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Duo</a>
+        <a href="iphone_series.html?series=18-pro" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 18 Pro</a>
+        <a href="iphone_series.html?series=air" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Air</a>
+        <a href="iphone_series.html?series=17-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 17 Series</a>
+        <a href="iphone_series.html?series=16-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 16 Series</a>
+        <a href="iphone_series.html?series=15-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 15 Series</a>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="flex flex-col space-y-1.5">
+        <a href="iphone_series.html?series=14-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 14 Series</a>
+        <a href="iphone_series.html?series=13-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 13 Series</a>
+        <a href="iphone_series.html?series=12-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 12 Series</a>
+        <a href="iphone_series.html?series=11-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 11 Series</a>
+        <a href="iphone_series.html?series=xr" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone XR</a>
+      </div>
+    </div>
+  </div>
+</div>
+            <!-- MOBILE SCROLLABLE CATEGORY NAVIGATION -->
+
 
             <!-- CATEGORY NAV MENU -->
             <!-- CATEGORY NAV MENU WITH DROPDOWN -->
 <!-- CATEGORY NAV MENU WITH DROPDOWNS -->
 <!-- CATEGORY NAV MENU WITH DROPDOWNS -->
-<nav class="hidden lg:flex items-center justify-between border-t border-pinktheme-200/80 py-2.5 text-xs font-bold text-pinktheme-700 relative">
-    <a href="#catalog" onclick="filterCategory('all')" class="hover:text-pinktheme-500 transition py-1">Shop All</a>
-   
 
-    <!-- iPhone Category Dropdown -->
-    <div class="relative group py-1">
-        <a href="#catalog" onclick="filterCategory('smartphones')" class="hover:text-pinktheme-500 transition flex items-center gap-1.5 cursor-pointer py-1">
-            iPhone
-            <i class="fa-solid fa-chevron-down text-[9px] text-pinktheme-400 group-hover:rotate-180 transition-transform duration-200"></i>
-        </a>
-
-        <div class="absolute left-0 top-full mt-1 w-52 bg-white border border-pinktheme-200 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50 transition-all">
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-2 text-xs font-extrabold text-pinktheme-900 hover:bg-pinktheme-100/60 transition">View all iPhone</a>
-            <div class="h-px bg-pinktheme-200/60 my-1 mx-3"></div>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 18 Pro</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone Duo</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 17 Pro</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 17</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 17e</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone Air</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 16</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 15</a>
-            <a href="#catalog" onclick="filterCategory('smartphones')" class="block px-4 py-1.5 text-xs text-pinktheme-800 hover:bg-pinktheme-100/60 transition">iPhone 14</a>
-            <div class="h-px bg-pinktheme-200/60 my-1 mx-3"></div>
-            <a href="#catalog" onclick="filterCategory('accessories')" class="block px-4 py-2 text-xs font-semibold text-pinktheme-700 hover:bg-pinktheme-100/60 transition">iPhone Accessories</a>
-        </div>
-    </div>
-
-    <!-- iPad Category Dropdown -->
-    
-    
-
-    <!-- Watch Category Dropdown -->
-    
-
-    <a href="preowned.html" onclick="filterCategory('audio')" class="hover:text-pinktheme-500 transition py-1">iPhone Pre-Owned</a>
-    
-    <!-- Change this -->
-<a href="support.html" class="hover:text-pinktheme-500 transition py-1">Support</a>
-<a href="about.html" class="hover:text-pinktheme-600 transition">About Us</a>
-    
-    
-</nav>
             <!-- MOBILE SEARCH BAR -->
             <div class="pb-3 md:hidden">
                 <div class="relative w-full">
@@ -239,31 +165,31 @@
 <!-- ================= APPLE-STYLE DASHBOARD HOMEPAGE ================= -->
 <main class="w-full bg-white space-y-3 pb-12">
 
-    <!-- HERO 1: iPhone Duo (Light Showcase) -->
     <!-- HERO 1: iPhone Duo (Animated Loop Showcase) -->
-    <section class="relative bg-[#F5F5F7] overflow-hidden border-b border-gray-200/50 flex justify-center items-center py-4 sm:py-8">
-        <div class="relative w-full max-w-[980px] mx-auto flex flex-col items-center justify-center">
-            
-            <!-- Text & Action Buttons (Layered inside top video canvas) -->
-            <div class="absolute top-4 sm:top-8 left-0 right-0 z-10 text-center px-4 pointer-events-auto">
-                <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[#1d1d1f] mb-1 sm:mb-2">iPhone Duo</h1>
-                <p class="text-xl sm:text-2xl font-normal text-[#6e6e73] mb-4 sm:mb-5">Hello, hello.</p>
-                
-                <!-- Persian Pink (#F77FBE) Action Buttons -->
-                <div class="flex items-center justify-center gap-3">
-                    <a href="#iphone-duo" class="px-4 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-normal transition shadow-sm">Learn more</a>
-                    <button onclick="openCheckoutModal()" class="px-4 py-1.5 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-sm font-normal transition-colors">Buy</button>
-                </div>
-            </div>
+  <section class="relative bg-white overflow-hidden border-b border-gray-200/80 flex justify-center items-center pt-4 sm:pt-8 pb-0">
+    <div class="relative w-full max-w-[900px] mx-auto flex flex-col items-center justify-center">
 
-            <!-- Video Animation -->
-            <video autoplay muted playsinline poster="iphoneduo_banner.jpg" class="w-full h-auto object-contain scale-[1.08] sm:scale-[1.12] transform origin-bottom pointer-events-none">
-                <source src="iphoneduo_animation.mp4" type="video/mp4">
-                <img src="iphoneduo_banner.jpg" alt="iPhone Duo" class="w-full h-auto">
-            </video>
+      <!-- Text & Action Buttons (Layered inside top video canvas) -->
+      <div class="z-10 absolute top-4 sm:top-8 left-0 right-0 text-center px-4 pointer-events-auto">
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-1 sm:mb-2">iPhone Duo</h2>
+        <p class="text-xl sm:text-2xl font-normal text-[#6e6e73] mb-4 sm:mb-5">Hello, hello.</p>
 
+        <!-- Persian Pink (#F77FBE) Action Buttons -->
+        <div class="flex items-center justify-center gap-3">
+          <a href="iphone-duo-learnmore.html" class="px-4 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-sm font-normal transition shadow-sm">Learn more</a>
+          <a href="iphone-duo-buy.html" class="px-4 py-1.5 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-sm font-normal transition-colors">Buy</a>
         </div>
-    </section>
+      </div>
+
+      <!-- Video Animation (No Mist + Flush Bottom Hand Cut) -->
+      <!-- Video Animation (Pure White Background Match + Flush Bottom Hand Cut) -->
+      <video muted playsinline poster="iphoneduo_banner.jpg"
+        class="w-full h-auto object-contain scale-[1.06] sm:scale-[1.12] origin-bottom block contrast-[1.06] brightness-[1.02] pointer-events-none">
+        <source src="iphoneduo_animation.mp4" type="video/mp4">
+        <img src="iphoneduo_banner.jpg" alt="iPhone Duo" class="w-full h-auto contrast-[1.06] brightness-[1.02]">
+      </video>
+    </div>
+  </section>
     <!-- HERO 2: MacBook Pro (Dark Showcase) -->
     <section class="relative bg-black text-white text-center pt-10 sm:pt-14 pb-4 overflow-hidden border-b border-gray-800 flex flex-col items-center justify-start">
         <div class="relative w-full max-w-[1100px] mx-auto flex flex-col items-center justify-center">
@@ -274,14 +200,16 @@
                 
                 <!-- Persian Pink (#F77FBE) Action Buttons -->
                 <div class="flex items-center justify-center gap-3">
-                    <a href="#iphone18pro" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium transition shadow-md">Learn more</a>
-                    <button onclick="openCheckoutModal()" class="px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-sm font-medium transition-colors">Buy</button>
+                    <a href="iphone18pro_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-sm font-medium transition shadow-md">Learn more</a>
+                    <a href="iphone18pro_buy.html" class="inline-block px-7 py-1.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+          Buy
+        </a>
                 </div>
             </div>
 
             <!-- Video Animation -->
             <div class="w-full flex justify-center items-center overflow-hidden -mt-4 sm:-mt-8">
-                <video autoplay muted playsinline class="w-full h-auto max-w-[900px] sm:max-w-[1100px] scale-105 sm:scale-115 transform origin-top object-contain pointer-events-none">
+                <video muted playsinline class="w-full h-auto max-w-[980px] sm:max-w-[1100px] scale-105 sm:scale-115 transform origin-top object-contain pointer-events-none">
                     <source src="iphone18 animation.mp4" type="video/mp4">
                     <source src="iphone18_animation.mp4" type="video/mp4">
                 </video>
@@ -297,87 +225,85 @@
             
 
         <!-- iPhone 17 Pro Image (Features Native  iPhone 17 PRO Graphic) -->
-        <div class="relative bg-black rounded-3xl overflow-hidden border border-gray-800 transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center h-full min-h-[480px] sm:min-h-[520px]">
-        
-        <!-- Flush Background Graphic (Fills Card 100% Edge-to-Edge) -->
-        <img src="iphone17pro.jfif" alt="iPhone 17 Pro" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none">
+        <div class="relative bg-black rounded-3xl overflow-hidden transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center h-full min-h-[480px] sm:min-h-[520px]">
+      <!-- Full-Bleed Graphic Image (Fills Card Edge-to-Edge) -->
+      <img src="iphone17pro.jfif" alt="iPhone 17 Pro" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none">
 
-        <!-- Overlay Action Buttons (Persian Pink #F77FBE) -->
-        <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
-            <a href="#iphone17pro" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
-            <button onclick="openCheckoutModal()" class="px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/50 backdrop-blur-sm">Buy</button>
-        </div>
-
+      <!-- Overlay Action Buttons (Persian Pink #F77FBE) -->
+      <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
+        <a href="iphone17pro_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CA8] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
+        <a href="iphone17pro_buy.html" class="inline-block px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</a>
+      </div>
     </div>
             <!-- Grid Card 2: iPad mini (Light) -->
-           <div class="relative bg-[#0d162d] rounded-3xl overflow-hidden border border-gray-800 transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center h-full min-h-[480px] sm:min-h-[520px]">
-        
-        <!-- Full-Bleed Image (Zero Zoom, Focal Point Shifted Upward) -->
-        <img src="iphone166.jfif" alt="iPhone 16" class="absolute inset-0 w-full h-full object-cover object-[center_80%] pointer-events-none">
+          <div class="relative bg-[#A0A2A3] rounded-3xl overflow-hidden transition-transform duration-300 hover:scale-[1.01] flex flex-col justify-end items-center min-h-[480px] sm:min-h-[520px]">
+      <!-- Full-Bleed Graphic Image -->
+      <img src="iphone166.jfif" alt="iPhone 16" class="absolute inset-0 w-full h-full object-cover object-[center_85%] pointer-events-none">
+      
+      <!-- Overlay Action Buttons -->
+      <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
+        <a href="iphone16_learnmore.html" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CA8] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
+        <a href="iphone16_buy.html" class="inline-block px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</a>
+      </div>
+    </div>
 
-        <!-- Persian Pink (#F77FBE) Overlay Action Buttons -->
-        <div class="relative z-10 pb-6 sm:pb-8 w-full flex items-center justify-center gap-3">
-            <a href="#iphone16" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
-            <button onclick="openCheckoutModal()" class="px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</button>
+            
+      <!-- iPhone 17 Card -->
+      <div class="bg-white rounded-3xl border border-gray-200/80 pt-5 pb-7 px-4 flex flex-col items-center justify-between text-center overflow-hidden shadow-xs transition-transform duration-300 hover:scale-[1.01]">
+        <div class="w-full max-w-[400px] flex-1 flex items-center justify-center">
+          <img 
+            src="iphone17_land.jpg" 
+            alt="iPhone 17 - Product of the Year" 
+            style="transform: scale(1.14);"
+            class="w-full h-auto object-contain transition-transform duration-300"
+          />
         </div>
 
-    </div>
-                
-
-            <!-- Grid Card 3: AirPods Pro 3 (Light) -->
-            <!-- PRODUCT GRID CARD: iPhone 15 Pro (Titanium - Nudged Downward) -->
-    <!-- PRODUCT GRID CARD: iPhone 15 Pro (Large Top Header - Nudged Down) -->
-    <!-- Top Header Text using Font Awesome Apple Icon -->
-<!-- PRODUCT GRID CARD: iPhone 15 Pro -->
-<div class="bg-black text-white rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-between min-h-[480px] sm:min-h-[520px] relative overflow-hidden border border-gray-800 transition-transform duration-300 hover:scale-[1.01]">
-    
-    <!-- Top Header Text with Font Awesome Apple Logo -->
-    <div class="z-10 pt-2">
-        <div class="flex items-center justify-center gap-2 mb-1">
-            <i class="fa-brands fa-apple text-2xl sm:text-3xl text-white"></i>
-            <h3 class="text-white text-3xl sm:text-4xl font-bold tracking-tight">iPhone 15 Pro</h3>
+        <!-- Action Buttons -->
+        <div class="relative z-10 flex items-center justify-center gap-3 mt-3">
+          <a 
+            href="iphone17_learnmore.html" 
+            class="bg-[#f77fbe] hover:bg-[#e569ad] text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Learn more
+          </a>
+          <a 
+            href="iphone17_buy.html" 
+            class="border border-[#f77fbe] text-[#f77fbe] hover:bg-[#f77fbe] hover:text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Buy
+          </a>
         </div>
-        <p class="text-gray-400 text-xs sm:text-sm">So strong. So light. So Pro.</p>
-    </div>
-
-    <!-- Centered Titanium Graphic -->
-    <div class="w-full flex-1 flex items-center justify-center pointer-events-none py-4 px-2">
-        <img src="iphone 15pro.jfif" alt="iPhone 15 Pro" class="max-h-[220px] sm:max-h-[260px] object-contain translate-y-2">
-    </div>
-
-    <!-- Action Buttons -->
-    <div class="z-10 w-full flex items-center justify-center gap-3 pb-2">
-        <a href="#iphone15pro" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
-        <button onclick="openCheckoutModal()" class="px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/40 backdrop-blur-sm">Buy</button>
-    </div>
-
-</div>
-            <!-- Grid Card 4: WATCH Ultra 4 (Dark) -->
-            <!-- PRODUCT GRID CARD: iPhone Air (Replaces Apple Watch) -->
-<!-- PRODUCT GRID CARD: iPhone Air (Clean White Theme with Header Parity) -->
-<div class="bg-white text-gray-900 rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-between min-h-[480px] sm:min-h-[520px] relative overflow-hidden border border-gray-200 transition-transform duration-300 hover:scale-[1.01]">
-    
-    <!-- Top Header Text (Matches iPhone 15 Pro Header Parity) -->
-    <div class="z-10 pt-2">
-        <div class="flex items-center justify-center gap-2 mb-1">
-            <i class="fa-brands fa-apple text-2xl sm:text-3xl text-gray-900"></i>
-            <h3 class="text-gray-900 text-3xl sm:text-4xl font-bold tracking-tight">iPhone Air</h3>
+      </div>
+           <!-- PRODUCT GRID CARD: iPhone Air -->
+      <div class="bg-white rounded-3xl border border-gray-200/80 pt-6 pb-7 px-6 flex flex-col items-center justify-between text-center overflow-hidden shadow-xs transition-transform duration-300 hover:scale-[1.01]">
+        <!-- Center Artwork -->
+        <div class="w-full max-w-[440px] flex-1 flex items-center justify-center">
+          <img 
+            src="iphoneair_land4.jpg" 
+            alt="iPhone Air" 
+            style="transform: scale(1.22);"
+            class="w-full h-auto object-contain transition-transform duration-300 pointer-events-none"
+          />
         </div>
-        <p class="text-gray-500 text-xs sm:text-sm">Thinside out. Powerfully light.</p>
-    </div>
 
-    <!-- Centered Graphic (Clean - No Gray Border Lines) -->
-    <div class="w-full flex-1 flex items-center justify-center pointer-events-none py-2 px-2">
-        <img src="IPHONE AIR.jfif" alt="iPhone Air" class="w-full h-auto max-h-[220px] sm:max-h-[260px] object-contain translate-y-1">
-    </div>
-
-    <!-- Persian Pink (#F77FBE) Action Buttons -->
-    <div class="z-10 w-full flex items-center justify-center gap-3 pb-2">
-        <a href="#iphoneair" class="px-5 py-2 rounded-full bg-[#F77FBE] hover:bg-[#E56CAB] text-white text-xs sm:text-sm font-medium transition shadow-lg">Learn more</a>
-        <button onclick="openCheckoutModal()" class="px-5 py-2 rounded-full border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium transition-colors bg-black/5 backdrop-blur-sm">Buy</button>
-    </div>
-
-</div>
+        <!-- Action Buttons -->
+        <!-- Action Buttons -->
+        <div class="relative z-10 flex items-center justify-center gap-4 mt-2">
+          <a
+            href="iphoneair_learnmore.html"
+            class="bg-[#F77FBE] hover:bg-[#e569ad] text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Learn more
+          </a>
+          <a
+            href="iphoneair_buy.html"
+            class="border border-[#F77FBE] text-[#F77FBE] hover:bg-[#F77FBE] hover:text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition"
+          >
+            Buy
+          </a>
+        </div>
+      </div>
     </section>
 
    
@@ -386,26 +312,106 @@
 </main>
 
 <!-- ================= FOOTER INFO SECTION ================= -->
-<footer class="bg-[#FFF5F8] border-t border-pinktheme-200/80 pt-10 pb-6 text-pinktheme-900">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-pinktheme-200/60">
-            
-            <!-- Column 1: Brand & About -->
-            <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <span class="text-pinktheme-700 text-lg">🌸</span>
-                    <h4 class="font-extrabold text-sm text-pinktheme-900">Kate's Original Gadgets</h4>
-                </div>
-                <p class="text-xs text-pinktheme-800/80 leading-relaxed">
-                    Your trusted gadget store, now with full store pickup and delivery nationwide! Authentic smartphones, audio gear, and tech accessories with store warranty.
-                </p>
-            </div>
+<!-- ================= PERSIAN PINK LOOP-STYLE FOOTER ================= -->
+<footer class="bg-[#F77FBE] text-white pt-16 pb-10 border-t border-white/20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Top 5-Column Layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 items-start">
+      
+      <!-- Column 1: Logo (kate.jpg) -->
+      <div class="lg:col-span-3 flex flex-col items-start">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img 
+            src="kate.jpg" 
+            alt="Kate's Original Gadgets" 
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shadow-lg border-2 border-white/50 group-hover:scale-105 transition-transform duration-200"
+          />
+        </a>
+      </div>
 
-            <!-- Column 2: Store Locations -->
-            <div>
-                <h4 class="font-extrabold text-xs uppercase tracking-wider text
+      <!-- Column 2: Company -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Company</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li><a href="about.html" class="hover:text-white hover:underline transition">About us</a></li>
+          <li><a href="about.html#locations" class="hover:text-white hover:underline transition">Locations</a></li>
+          <li><a href="shop_all.html" class="hover:text-white hover:underline transition">Shop All</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Legal -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Legal</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Privacy Policy</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Warranty Policy</a></li>
+          <li><a href="support.html" class="hover:text-white hover:underline transition">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Follow us -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Follow us</h4>
+        <ul class="space-y-2.5 text-xs text-white/90 font-medium">
+          <li>
+            <a href="https://m.me/katesoriginalgadgets" target="_blank" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2.5 hover:text-white transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+              <span>TikTok</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 5: Subscribe to our newsletter -->
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="font-bold text-sm text-white tracking-tight">Subscribe to our newsletter</h4>
+        <form onsubmit="handleNewsletterSubmit(event)" class="relative max-w-xs">
+          <input 
+            type="email" 
+            id="newsletterEmail"
+            required 
+            placeholder="Email" 
+            class="w-full pl-4 pr-10 py-3 bg-white/15 border border-white/40 rounded-md text-xs text-white placeholder-white/80 focus:outline-none focus:border-white focus:bg-white/25 transition"
+          />
+          <button 
+            type="submit" 
+            title="Subscribe"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white p-1 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </button>
+        </form>
+        <p id="newsletterMsg" class="hidden text-[11px] font-semibold text-white">Thanks for subscribing!</p>
+      </div>
 
     </div>
+
+    <!-- Bottom Copyright Row -->
+    <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/90 font-medium">
+      <p>
+        &copy; 2026 Kate's Original Gadgets, All rights reserved. &nbsp;|&nbsp; 
+        <a href="shop_all.html" class="underline hover:text-white transition">Sitemap</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
 
 
     <!-- 1. POWER MAC STYLE "SELECT STORE" MODAL -->
@@ -1427,6 +1433,224 @@ function startHeroAutoSlide() {
 // Make globally accessible for dot clicks
 window.setHeroSlide = setHeroSlide;
     </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroVideos = document.querySelectorAll('video');
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          // Play video when at least 30% visible on screen
+          video.play().catch(() => {});
+        } else {
+          // Pause video when scrolled out of view
+          video.pause();
+        }
+      });
+    }, { threshold: 0.3 }); // Triggers when 30% of the video is in viewport
+
+    heroVideos.forEach(video => videoObserver.observe(video));
+  });
+</script>
+<!-- APPLE-STYLE MINIMAL SEARCH OVERLAY ("Search" ONLY) -->
+<div id="appleSearchOverlay" onclick="if(event.target===this)closeSearchModal()" class="fixed inset-0 z-40 hidden bg-black/25 backdrop-blur-md transition-opacity duration-300 opacity-0">
+  <div id="appleSearchPanel" class="w-full bg-white shadow-xl border-b border-pinktheme-200/60 pt-20 pb-10 px-4 sm:px-6 transform -translate-y-4 transition-transform duration-300">
+    <div class="max-w-3xl mx-auto">
+      <form onsubmit="handleAppleSearchSubmit(event)" class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+        </svg>
+        <input
+          type="text"
+          id="appleSearchInput"
+          placeholder="Search"
+          autocomplete="off"
+          class="w-full text-lg sm:text-xl font-semibold text-gray-900 placeholder-gray-400 bg-transparent border-none focus:outline-none focus:ring-0"
+        />
+        <button type="button" onclick="closeSearchModal()" class="p-2 rounded-full text-gray-400 hover:text-[#D65F9E] hover:bg-[#FFF5F9] transition" title="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Live matching iPhone results (appears only as you type) -->
+      <div id="appleSearchResults" class="hidden mt-6 pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KG_SEARCH_ITEMS = [
+    { name: "iPhone Duo", url: "iphone-duo-learnmore.html", price: "₱119,990.00" },
+    { name: "iPhone Air", url: "iphoneair_buy.html", price: "₱72,990.00" },
+    { name: "iPhone 18 Pro", url: "iphone18pro_buy.html", price: "₱84,990.00" },
+    { name: "iPhone 17 Pro Max", url: "iphone17promax_buy.html", price: "₱85,990.00" },
+    { name: "iPhone 17 Pro", url: "iphone17pro_buy.html", price: "₱79,990.00" },
+    { name: "iPhone 17", url: "iphone17_buy.html", price: "₱57,990.00" },
+    { name: "iPhone 16 Pro Max", url: "iphone16promax_buy.html", price: "₱76,990.00" },
+    { name: "iPhone 16 Pro", url: "iphone16pro_buy.html", price: "₱69,990.00" },
+    { name: "iPhone 16", url: "iphone16_buy.html", price: "₱49,990.00" },
+    { name: "iPhone 15 Pro Max", url: "iphone15promax_buy.html", price: "₱64,990.00" },
+    { name: "iPhone 15 Pro", url: "iphone15pro_buy.html", price: "₱58,990.00" },
+    { name: "iPhone 15", url: "iphone15_buy.html", price: "₱42,990.00" },
+    { name: "iPhone 14 Pro Max", url: "iphone14promax_buy.html", price: "₱54,990.00" },
+    { name: "iPhone 14 Pro", url: "iphone14pro_buy.html", price: "₱48,990.00" },
+    { name: "iPhone 14", url: "iphone14_buy.html", price: "₱34,990.00" },
+    { name: "iPhone 13 Pro Max", url: "iphone13promax_buy.html", price: "₱44,990.00" },
+    { name: "iPhone 13 Pro", url: "iphone13pro_buy.html", price: "₱39,990.00" },
+    { name: "iPhone 13", url: "iphone13_buy.html", price: "₱28,990.00" },
+    { name: "iPhone 12 Pro Max", url: "iphone12promax_buy.html", price: "₱34,990.00" },
+    { name: "iPhone 12 Pro", url: "iphone12pro_buy.html", price: "₱29,990.00" },
+    { name: "iPhone 12", url: "iphone12_buy.html", price: "₱22,990.00" },
+    { name: "iPhone 11 Pro Max", url: "iphone11promax_buy.html", price: "₱25,990.00" },
+    { name: "iPhone 11 Pro", url: "iphone11pro_buy.html", price: "₱21,990.00" },
+    { name: "iPhone 11", url: "iphone11_buy.html", price: "₱17,990.00" },
+    { name: "iPhone XR", url: "iphonexr_buy.html", price: "₱14,990.00" }
+  ];
+
+  function openSearchModal() {
+    const overlay = document.getElementById('appleSearchOverlay');
+    const panel = document.getElementById('appleSearchPanel');
+    const input = document.getElementById('appleSearchInput');
+    if (!overlay) return;
+
+    overlay.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      overlay.classList.remove('opacity-0');
+      panel.classList.remove('-translate-y-4');
+      input.focus();
+    });
+  }
+
+  function closeSearchModal() {
+    const overlay = document.getElementById('appleSearchOverlay');
+    const panel = document.getElementById('appleSearchPanel');
+    if (!overlay) return;
+
+    overlay.classList.add('opacity-0');
+    panel.classList.add('-translate-y-4');
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+    }, 250);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('appleSearchInput');
+    const resultsBox = document.getElementById('appleSearchResults');
+    if (!input) return;
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      const matches = KG_SEARCH_ITEMS.filter(item => item.name.toLowerCase().includes(q)).slice(0, 6);
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<p class="text-xs text-gray-400 col-span-2 py-2">No matching iPhone found. Press Enter to browse Shop All.</p>`;
+      } else {
+        resultsBox.innerHTML = matches.map(item => `
+          <a href="${item.url}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-[#FFF5F9] transition group">
+            <span class="text-sm font-bold text-gray-800 group-hover:text-[#D65F9E]">${item.name}</span>
+            <span class="text-xs font-semibold text-gray-500">From ${item.price}</span>
+          </a>
+        `).join('');
+      }
+      resultsBox.classList.remove('hidden');
+    });
+  });
+
+  function handleAppleSearchSubmit(e) {
+    e.preventDefault();
+    const q = document.getElementById('appleSearchInput').value.trim();
+    window.location.href = q ? `shop_all.html?q=${encodeURIComponent(q)}` : 'shop_all.html';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSearchModal();
+  });
+</script>
+
+<!-- APPLE-STYLE FULL-WIDTH iPHONE HOVER MEGA-MENU -->
+<div id="iphoneMegaBackdrop" onclick="closeIphoneMenuNow()" class="fixed inset-0 z-30 hidden bg-black/25 backdrop-blur-md transition-opacity duration-300 opacity-0"></div>
+
+<div
+  id="iphoneMegaMenu"
+  onmouseenter="cancelIphoneMenuClose()"
+  onmouseleave="closeIphoneMenuDelayed()"
+  class="fixed top-[52px] left-0 right-0 z-40 hidden bg-white/95 backdrop-blur-xl border-b border-pinktheme-200/60 shadow-lg transition-all duration-200 opacity-0 -translate-y-2"
+>
+  <div class="max-w-2xl mx-auto px-6 py-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+      <!-- Column 1: Latest Flagships & Recent Series -->
+      <div class="flex flex-col space-y-1.5">
+        <a href="iphone-duo-learnmore.html" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Duo</a>
+        <a href="iphone18pro_buy.html" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 18 Pro</a>
+        <a href="iphoneair_buy.html" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Air</a>
+        <a href="shop_all.html?q=iPhone%2017" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 17 Series</a>
+        <a href="shop_all.html?q=iPhone%2016" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 16 Series</a>
+        <a href="shop_all.html?q=iPhone%2015" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 15 Series</a>
+      </div>
+
+      <!-- Column 2: Previous Series down to iPhone XR -->
+      <div class="flex flex-col space-y-1.5">
+        <a href="shop_all.html?q=iPhone%2014" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 14 Series</a>
+        <a href="shop_all.html?q=iPhone%2013" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 13 Series</a>
+        <a href="shop_all.html?q=iPhone%2012" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 12 Series</a>
+        <a href="shop_all.html?q=iPhone%2011" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 11 Series</a>
+        <a href="iphonexr_buy.html" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone XR</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let iphoneMenuTimer = null;
+
+  function openIphoneMenu() {
+    clearTimeout(iphoneMenuTimer);
+    if (typeof closeSearchModal === 'function') closeSearchModal();
+
+    const menu = document.getElementById('iphoneMegaMenu');
+    const backdrop = document.getElementById('iphoneMegaBackdrop');
+    if (!menu || !backdrop) return;
+
+    menu.classList.remove('hidden');
+    backdrop.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      menu.classList.remove('opacity-0', '-translate-y-2');
+      backdrop.classList.remove('opacity-0');
+    });
+  }
+
+  function closeIphoneMenuDelayed() {
+    iphoneMenuTimer = setTimeout(() => {
+      closeIphoneMenuNow();
+    }, 180);
+  }
+
+  function cancelIphoneMenuClose() {
+    clearTimeout(iphoneMenuTimer);
+  }
+
+  function closeIphoneMenuNow() {
+    const menu = document.getElementById('iphoneMegaMenu');
+    const backdrop = document.getElementById('iphoneMegaBackdrop');
+    if (!menu || !backdrop) return;
+
+    menu.classList.add('opacity-0', '-translate-y-2');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+      menu.classList.add('hidden');
+      backdrop.classList.add('hidden');
+    }, 200);
+  }
+</script>
 
 </body>
 </html>

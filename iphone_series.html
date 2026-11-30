@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Series - Kate's Gadget</title>
+
+  <!-- Tailwind CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pinktheme: {
+              50: "#FFF5F9",
+              100: "#FFE6F0",
+              200: "#FCC0CC",
+              300: "#F7A8CC",
+              400: "#F479B4",
+              500: "#F77FBE",
+              600: "#D65F9E",
+              700: "#B54582",
+              800: "#923067",
+              900: "#6E204F",
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Universal Persian Pink Custom Scrollbar & Reveal -->
+  <style>
+    * {
+      scrollbar-color: #F77FBE #FFF5F9;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #F77FBE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #D65F9E;
+    }
+
+    .series-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .series-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 w-full bg-[#F777BE]/90 backdrop-blur-md border-b border-white/20 text-white shadow-md">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-center gap-8 text-sm tracking-tight">
+      <a href="index.html" class="flex items-center gap-2 opacity-90 hover:opacity-100 transition-opacity shrink-0">
+        <img src="logo.jpg" alt="Kate's Gadget" class="h-7 w-7 rounded-full object-cover border border-white/40">
+        <span class="font-bold text-white text-base hidden sm:inline">Kate's Gadget</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-white/90 font-medium text-sm">
+        <a href="shop_all.html" class="hover:text-white transition-colors">Shop All</a>
+        <div id="iphoneNavWrapper" class="relative py-2" onmouseenter="openIphoneMenu()" onmouseleave="closeIphoneMenuDelayed()">
+          <a href="shop_all.html" class="underline underline-offset-4 text-white transition-colors">iPhone</a>
+        </div>
+        <a href="preowned.html" class="hover:text-white transition-colors">iPhone Pre-Owned</a>
+        <a href="support.html" class="hover:text-white transition-colors">Support</a>
+        <a href="about.html" class="hover:text-white transition-colors">About Us</a>
+      </nav>
+
+      <div class="flex items-center space-x-4 text-white/90">
+        <button type="button" onclick="if(typeof openSearchModal === 'function'){openSearchModal()}else{document.getElementById('searchInput')?.focus()}" class="p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white" title="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </button>
+
+        <button type="button" data-cart-user-only onclick="if(typeof toggleCartModal === 'function'){toggleCartModal()}else{window.location.href='cart-dashboard.html'}" class="relative p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span id="cartBadge" class="absolute -top-1.5 -right-2 bg-white text-[#D65F9E] text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </button>
+
+        <a href="account.html" onclick="if(typeof openAuthModal === 'function' && !localStorage.getItem('currentUser')){openAuthModal(); return false;}" class="p-1.5 rounded-full hover:bg-white/15 transition-all text-white/90 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        </a>
+
+        <div id="navAccountContainer" class="hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- IPHONE MEGA MENU -->
+  <div
+    id="iphoneMegaMenu"
+    onmouseenter="cancelIphoneMenuClose()"
+    onmouseleave="closeIphoneMenuDelayed()"
+    class="fixed top-[52px] left-0 right-0 z-40 hidden bg-white/95 backdrop-blur-xl border-b border-pinktheme-200/60 shadow-lg transition-all duration-200 opacity-0 -translate-y-2"
+  >
+    <div class="max-w-2xl mx-auto px-6 py-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+        <div class="flex flex-col space-y-1.5">
+          <a href="iphone_series.html?series=duo" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Duo</a>
+          <a href="iphone_series.html?series=18-pro" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 18 Pro</a>
+          <a href="iphone_series.html?series=air" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone Air</a>
+          <a href="iphone_series.html?series=17-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 17 Series</a>
+          <a href="iphone_series.html?series=16-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 16 Series</a>
+          <a href="iphone_series.html?series=15-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 15 Series</a>
+        </div>
+        <div class="flex flex-col space-y-1.5">
+          <a href="iphone_series.html?series=14-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 14 Series</a>
+          <a href="iphone_series.html?series=13-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 13 Series</a>
+          <a href="iphone_series.html?series=12-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 12 Series</a>
+          <a href="iphone_series.html?series=11-series" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone 11 Series</a>
+          <a href="iphone_series.html?series=xr" class="text-base sm:text-lg font-bold text-gray-900 hover:text-[#D65F9E] transition-colors">iPhone XR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLECTION SHOWCASE CONTENT -->
+  <main class="max-w-[920px] mx-auto px-6 pt-14 sm:pt-20 pb-24">
+    <h1 id="seriesHeading" class="text-3xl sm:text-[42px] font-bold tracking-tight text-gray-900 mb-14 sm:mb-20">
+      iPhone 18 Pro
+    </h1>
+
+    <div id="seriesModelsContainer" class="divide-y divide-gray-200 border-b border-gray-200"></div>
+  </main>
+
+  <script src="kgp.js"></script>
+  <script>
+    const SERIES_DATA = {
+      "duo": {
+        title: "iPhone Duo",
+        models: [
+          {
+            badge: "NEW",
+            name: "iPhone Duo",
+            tagline: "Hello, hello.",
+            pricing: ["iPhone Duo - Starts at ₱159,990."],
+            learnMoreUrl: "iphone-duo-learnmore.html",
+            buyUrl: "iphoneduo_buy.html",
+            image: "iphoneduo.webp"
+          }
+        ]
+      },
+      "18-pro": {
+        title: "iPhone 18 Pro",
+        models: [
+          {
+            badge: "NEW",
+            name: "iPhone 18 Pro",
+            tagline: "Pro further.",
+            pricing: [
+              "iPhone 18 Pro Max - Starts at ₱99,990.",
+              "iPhone 18 Pro - Starts at ₱94,990."
+            ],
+            learnMoreUrl: "iphone18pro_learnmore.html",
+            buyUrl: "iphone18pro_buy.html",
+            image: "iphone18pro_learnmore6-removebg-preview.png"
+          },
+          {
+            badge: "NEW",
+            name: "iPhone 18 Pro Max",
+            tagline: "Pro further.",
+            pricing: [
+              "iPhone 18 Pro Max - Starts at ₱99,990.",
+              "iPhone 18 Pro - Starts at ₱94,990."
+            ],
+            learnMoreUrl: "iphone18pro_learnmore.html",
+            buyUrl: "iphone18pro_buy.html",
+            image: "iphone18pro_learnmore6-removebg-preview.png"
+          }
+        ]
+      },
+      "air": {
+        title: "iPhone Air",
+        models: [
+          {
+            badge: "NEW",
+            name: "iPhone Air",
+            tagline: "The thinnest iPhone ever.",
+            pricing: ["iPhone Air - Starts at ₱54,990."],
+            learnMoreUrl: "iphoneair_learnmore.html",
+            buyUrl: "iphoneair_buy.html",
+            image: "iphoneair_buy4.webp"
+          }
+        ]
+      },
+      "17-series": {
+        title: "iPhone 17 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 17 Pro",
+            tagline: "All out Pro.",
+            pricing: [
+              "iPhone 17 Pro Max - Starts at ₱83,990.",
+              "iPhone 17 Pro - Starts at ₱76,490."
+            ],
+            learnMoreUrl: "iphone17pro_learnmore.html",
+            buyUrl: "iphone17pro_buy.html",
+            image: "iphone17pro_learnmore6.avif"
+          },
+          {
+            badge: "",
+            name: "iPhone 17 Pro Max",
+            tagline: "All out Pro.",
+            pricing: [
+              "iPhone 17 Pro Max - Starts at ₱83,990.",
+              "iPhone 17 Pro - Starts at ₱76,490."
+            ],
+            learnMoreUrl: "iphone17pro_learnmore.html",
+            buyUrl: "iphone17pro_buy.html",
+            image: "iphone17pro_learnmore6.avif"
+          },
+          {
+            badge: "",
+            name: "iPhone 17",
+            tagline: "Magichromatic. Even more delightful.",
+            pricing: ["iPhone 17 - Starts at ₱68,290."],
+            learnMoreUrl: "iphone17_learnmore.html",
+            buyUrl: "iphone17_buy.html",
+            image: "iphone17_buy1.webp"
+          }
+        ]
+      },
+      "16-series": {
+        title: "iPhone 16 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 16 Pro Max",
+            tagline: "Built for Apple Intelligence.",
+            pricing: [
+              "iPhone 16 Pro Max - Starts at ₱74,990.",
+              "iPhone 16 Pro - Starts at ₱66,990."
+            ],
+            learnMoreUrl: "iphone16_learnmore.html",
+            buyUrl: "iphone16_buy.html",
+            image: "iphone16_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 16 Pro",
+            tagline: "Built for Apple Intelligence.",
+            pricing: [
+              "iPhone 16 Pro Max - Starts at ₱74,990.",
+              "iPhone 16 Pro - Starts at ₱66,990."
+            ],
+            learnMoreUrl: "iphone16_learnmore.html",
+            buyUrl: "iphone16_buy.html",
+            image: "iphone16_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 16 Plus",
+            tagline: "Super fast. Super smart.",
+            pricing: [
+              "iPhone 16 Plus - Starts at ₱65,990.",
+              "iPhone 16 - Starts at ₱60,990."
+            ],
+            learnMoreUrl: "iphone16_learnmore.html",
+            buyUrl: "iphone16_buy.html",
+            image: "iphone16_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 16",
+            tagline: "Super fast. Super smart.",
+            pricing: [
+              "iPhone 16 Plus - Starts at ₱65,990.",
+              "iPhone 16 - Starts at ₱60,990."
+            ],
+            learnMoreUrl: "iphone16_learnmore.html",
+            buyUrl: "iphone16_buy.html",
+            image: "iphone16_buy1.webp"
+          }
+        ]
+      },
+      "15-series": {
+        title: "iPhone 15 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 15 Pro Max",
+            tagline: "Titanium. So strong. So light. So Pro.",
+            pricing: [
+              "iPhone 15 Pro Max - Starts at ₱64,990.",
+              "iPhone 15 Pro - Starts at ₱58,990."
+            ],
+            learnMoreUrl: "iphone15_buy.html",
+            buyUrl: "iphone15_buy.html",
+            image: "iphone15_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 15 Pro",
+            tagline: "Titanium. So strong. So light. So Pro.",
+            pricing: [
+              "iPhone 15 Pro Max - Starts at ₱64,990.",
+              "iPhone 15 Pro - Starts at ₱58,990."
+            ],
+            learnMoreUrl: "iphone15_buy.html",
+            buyUrl: "iphone15_buy.html",
+            image: "iphone15_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 15 Plus",
+            tagline: "Newphoria.",
+            pricing: [
+              "iPhone 15 Plus - Starts at ₱57,990.",
+              "iPhone 15 - Starts at ₱53,090."
+            ],
+            learnMoreUrl: "iphone15_buy.html",
+            buyUrl: "iphone15_buy.html",
+            image: "iphone15_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 15",
+            tagline: "Newphoria.",
+            pricing: [
+              "iPhone 15 Plus - Starts at ₱57,990.",
+              "iPhone 15 - Starts at ₱53,090."
+            ],
+            learnMoreUrl: "iphone15_buy.html",
+            buyUrl: "iphone15_buy.html",
+            image: "iphone15_buy1.webp"
+          }
+        ]
+      },
+      "14-series": {
+        title: "iPhone 14 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 14 Pro Max",
+            tagline: "Pro. Beyond.",
+            pricing: ["iPhone 14 Pro Max - Starts at ₱44,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2014%20Pro%20Max",
+            buyUrl: "shop_all.html?q=iPhone%2014%20Pro%20Max",
+            image: "iphone14_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 14",
+            tagline: "Big and bigger.",
+            pricing: ["iPhone 14 - Starts at ₱34,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2014",
+            buyUrl: "shop_all.html?q=iPhone%2014",
+            image: "iphone14_buy1.webp"
+          }
+        ]
+      },
+      "13-series": {
+        title: "iPhone 13 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 13 Pro Max",
+            tagline: "Oh. So. Pro.",
+            pricing: ["iPhone 13 Pro Max - Starts at ₱34,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2013%20Pro%20Max",
+            buyUrl: "shop_all.html?q=iPhone%2013%20Pro%20Max",
+            image: "iphone13_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 13",
+            tagline: "Your new superpower.",
+            pricing: ["iPhone 13 - Starts at ₱27,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2013",
+            buyUrl: "shop_all.html?q=iPhone%2013",
+            image: "iphone13_buy1.webp"
+          }
+        ]
+      },
+      "12-series": {
+        title: "iPhone 12 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 12 Pro Max",
+            tagline: "It’s a leap year.",
+            pricing: ["iPhone 12 Pro Max - Starts at ₱26,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2012%20Pro%20Max",
+            buyUrl: "shop_all.html?q=iPhone%2012%20Pro%20Max",
+            image: "iphone12_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 12",
+            tagline: "Blast past fast.",
+            pricing: ["iPhone 12 - Starts at ₱21,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2012",
+            buyUrl: "shop_all.html?q=iPhone%2012",
+            image: "iphone12_buy1.webp"
+          }
+        ]
+      },
+      "11-series": {
+        title: "iPhone 11 Series",
+        models: [
+          {
+            badge: "",
+            name: "iPhone 11 Pro Max",
+            tagline: "Pro cameras. Pro display. Pro performance.",
+            pricing: ["iPhone 11 Pro Max - Starts at ₱21,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2011%20Pro%20Max",
+            buyUrl: "shop_all.html?q=iPhone%2011%20Pro%20Max",
+            image: "iphone11_buy1.webp"
+          },
+          {
+            badge: "",
+            name: "iPhone 11",
+            tagline: "Just the right amount of everything.",
+            pricing: ["iPhone 11 - Starts at ₱17,990."],
+            learnMoreUrl: "shop_all.html?q=iPhone%2011",
+            buyUrl: "shop_all.html?q=iPhone%2011",
+            image: "iphone11_buy1.webp"
+          }
+        ]
+      },
+      "xr": {
+        title: "iPhone XR",
+        models: [
+          {
+            badge: "",
+            name: "iPhone XR",
+            tagline: "Brilliant. In every way.",
+            pricing: ["iPhone XR - Starts at ₱12,990."],
+            learnMoreUrl: "iphonexr_buy.html",
+            buyUrl: "iphonexr_buy.html",
+            image: "iphonexr_buy1.webp"
+          }
+        ]
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const key = (params.get("series") || "18-pro").toLowerCase();
+      const series = SERIES_DATA[key] || SERIES_DATA["18-pro"];
+
+      document.title = `${series.title} - Kate's Gadget`;
+      document.getElementById("seriesHeading").textContent = series.title;
+
+      const container = document.getElementById("seriesModelsContainer");
+      container.innerHTML = series.models.map((m, idx) => `
+        <article class="series-reveal py-12 sm:py-16 first:pt-0 flex flex-col-reverse sm:flex-row items-center justify-between gap-8 sm:gap-12" style="transition-delay: ${idx * 100}ms">
+          <!-- Left: Badge, Title, Pricing & Buy Button Only -->
+          <div class="w-full sm:w-1/2 text-left">
+            ${m.badge ? `<p class="text-[11px] font-bold tracking-wider uppercase text-[#D65F9E] mb-1.5">${m.badge}</p>` : ""}
+            <h2 class="text-2xl sm:text-[32px] font-bold tracking-tight text-gray-900 leading-tight mb-3">
+              ${m.name}
+            </h2>
+            <div class="text-xs sm:text-sm text-gray-600 leading-relaxed space-y-0.5 mb-6">
+              <p>${m.tagline}</p>
+              ${m.pricing.map(line => `<p>${line}</p>`).join("")}
+            </div>
+
+            <div class="flex items-center">
+              <a href="${m.buyUrl}" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#F77FBE] hover:bg-[#D65F9E] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+                Buy
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Soft Light-Gray Product Card Frame -->
+          <div class="w-full sm:w-[270px] h-[250px] bg-[#f5f5f7] rounded-2xl flex items-center justify-center p-6 shrink-0">
+            <img
+              src="${m.image}"
+              alt="${m.name}"
+              class="max-h-[205px] w-auto object-contain transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+        </article>
+      `).join("");
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".series-reveal").forEach(el => el.classList.add("is-visible"));
+      });
+    });
+  </script>
+</body>
+</html>
